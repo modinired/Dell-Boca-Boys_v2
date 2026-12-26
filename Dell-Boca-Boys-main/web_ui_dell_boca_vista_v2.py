@@ -25,7 +25,12 @@ import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 # Configuration
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "AIzaSyDteOaTmK_8Vg-QOrQjh85bwQvogwTvV5o")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+if not GEMINI_API_KEY:
+    raise RuntimeError(
+        "GEMINI_API_KEY is not set. Export it (or add it to your .env) before "
+        "starting Dell Boca Vista v2; no key is bundled with this code."
+    )
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen2.5-coder:7b")
 WORKSPACE_DIR = Path(__file__).parent / "workspace_dell_boca"
